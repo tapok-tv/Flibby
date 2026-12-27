@@ -145,8 +145,4 @@ Flibby автоматически повторяет запросы при вр�
 
 ---
 
-<div align="center">
-
 ![Скачиваний](https://img.shields.io/github/downloads/tapok-tv/Flibby/total?label=Скачиваний&style=flat&labelColor=2B203F&color=E8CF98)
-
-</div>
