@@ -142,3 +142,11 @@ Flibby автоматически повторяет запросы при вр�
 Поделитесь своим опытом — это поможет развитию приложения.
 
 [🐞 Сообщить об ошибке](https://github.com/tapok-tv/Flibby/issues/new?template=01-bug.yml) · [💡 Предложить улучшение](https://github.com/tapok-tv/Flibby/issues/new?template=02-idea.yml)
+
+---
+
+<div align="center">
+
+![Скачиваний](https://img.shields.io/github/downloads/tapok-tv/Flibby/total?label=Скачиваний&style=flat&labelColor=2B203F&color=E8CF98)
+
+</div>
