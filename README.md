@@ -51,3 +51,12 @@
   <p><a href="https://github.com/tapok-tv/Flibby/releases">История выпусков</a>　·　<a href="https://github.com/tapok-tv">tapok_tv</a></p>
   <sub>© 2026 tapok_tv. Все права на приложение защищены.</sub>
 </div>
+
+---
+
+## 💬 Обратная связь
+
+Заметили ошибку или знаете, как сделать Flibby удобнее?
+Поделитесь своим опытом — это поможет развитию приложения.
+
+[🐞 Сообщить об ошибке](https://github.com/tapok-tv/Flibby/issues/new?template=01-bug.yml) · [💡 Предложить улучшение](https://github.com/tapok-tv/Flibby/issues/new?template=02-idea.yml)
