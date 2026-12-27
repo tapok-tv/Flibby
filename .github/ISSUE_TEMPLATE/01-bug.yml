@@ -1,0 +1,40 @@
+name: 🐞 Сообщить об ошибке
+description: Что-то не загружается, не открывается или работает неправильно.
+title: "[Ошибка] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо, что помогаете улучшать Flibby! Обращение увидят все. Скройте личные данные на скриншотах и не прикладывайте резервные копии библиотеки.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что произошло?
+      description: Расскажите, что вы ожидали увидеть и что получилось. Если появилось сообщение об ошибке, укажите его текст.
+      placeholder: Открываю серию из избранного. Вместо списка книг вижу пустой экран.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить ошибку?
+      placeholder: |
+        1. Открыть «Избранное».
+        2. Перейти во вкладку «Серии».
+        3. Нажать на название серии.
+  - type: input
+    id: version
+    attributes:
+      label: Версия Flibby
+      placeholder: Например, 1.5.2
+  - type: input
+    id: device
+    attributes:
+      label: Модель устройства и версия Android
+      placeholder: Например, Pixel 8, Android 16
+  - type: textarea
+    id: details
+    attributes:
+      label: Дополнительные сведения
+      description: Здесь можно прикрепить скриншот. Если проблема возникает при чтении, укажите формат книги.

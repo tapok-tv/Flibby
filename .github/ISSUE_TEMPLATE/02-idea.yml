@@ -1,0 +1,26 @@
+name: 💡 Предложить улучшение
+description: Поделитесь идеей для новой функции или расскажите, что можно сделать удобнее.
+title: "[Идея] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за идею! Если похожее предложение уже есть, можно поддержать его реакцией 👍 или оставить комментарий.
+  - type: textarea
+    id: idea
+    attributes:
+      label: Что вы хотели бы изменить в Flibby?
+      placeholder: Хочется отбирать книги на полке по формату.
+    validations:
+      required: true
+  - type: textarea
+    id: use
+    attributes:
+      label: В какой ситуации это пригодится?
+      placeholder: Когда одна книга скачана в нескольких форматах, хочется видеть только версии в FB2.
+  - type: textarea
+    id: example
+    attributes:
+      label: Как это могло бы выглядеть?
+      description: Если хотите, опишите пример или прикрепите набросок. Обращение публичное, скройте личные данные.
