@@ -157,6 +157,12 @@ dialog.closing,dialog.closing::backdrop{animation:veil .18s ease-in reverse forw
 
 }
 @media(prefers-reduced-motion:reduce){.btn,.circle,.menu,.shots button,.shots img,summary:after{transition:none!important}}
+#metrics{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,510px);max-height:85vh;overflow:auto;background:#291c36;color:var(--light);border:1px solid #ffffff36;border-radius:20px;box-shadow:0 6px 38px #09051191;z-index:10;padding:17px 20px;font-size:15px;line-height:1.4}
+#metrics p{margin:6px 0 14px;color:var(--soft)}
+#metrics a{text-decoration:underline}
+#metrics div{display:flex;gap:10px}
+#metrics .btn{flex:1;padding:10px 4px;font-size:15px}
+#metricsSettings{display:block;color:var(--soft);font-size:14px;margin:0 auto 24px;text-decoration:underline}
 </style></head>
 <body id="top">
 <div class="sky"><header class="wrap">
@@ -202,6 +208,64 @@ dialog.closing,dialog.closing::backdrop{animation:veil .18s ease-in reverse forw
 <section class="feedback"><h2>Обратная связь</h2><p>Что можно улучшить в Flibby? Напишите на GitHub.</p>
 <div class="actions"><a class="btn" href="https://github.com/tapok-tv/Flibby/issues/new?template=01-bug.yml">Сообщить об ошибке</a><a class="btn" href="https://github.com/tapok-tv/Flibby/issues/new?template=02-idea.yml">Предложить улучшение</a></div></section>
 <footer class="row"><a href="https://github.com/tapok-tv">© tapok_tv</a><a href="https://github.com/tapok-tv/Flibby/releases">История версий</a><a href="#top">Наверх ↑</a></footer>
+<button type="button" id="metricsSettings" aria-controls="metrics">Настройки аналитики</button>
+<aside id="metrics" hidden aria-labelledby="metricsTitle">
+<strong id="metricsTitle">Разрешить аналитику?</strong>
+<p>Google Analytics использует файлы cookie, чтобы мы видели, откуда приходят посетители и как часто нажимают «Скачать APK». Выбор можно изменить внизу страницы. <a href="https://policies.google.com/technologies/partner-sites?hl=ru" target="_blank" rel="noopener noreferrer">Как Google использует данные</a></p>
+<div><button type="button" class="btn" id="metricsNo">Отклонить</button><button type="button" class="btn" id="metricsYes">Разрешить</button></div>
+</aside>
+<script>
+const trackApkClick=(()=>{
+ const id='G-Q25Y1PV8G6',key='flibby:analytics:v1';
+ const panel=document.getElementById('metrics');
+ const settings=document.getElementById('metricsSettings');
+ let active=false,loaded=false;
+ function read(){try{return localStorage.getItem(key)}catch{return null}}
+ function gtag(){window.dataLayer.push(arguments)}
+ function enable(){
+   if(active)return;
+   active=true;
+   window['ga-disable-'+id]=false;
+   window.dataLayer=window.dataLayer||[];
+   window.gtag=gtag;
+   gtag('consent',loaded?'update':'default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+   if(loaded)return;
+   loaded=true;
+   gtag('js',new Date());
+   gtag('config',id,{allow_google_signals:false,allow_ad_personalization_signals:false,cookie_domain:'none',cookie_path:'/Flibby/',cookie_prefix:'flibby'});
+   const tag=document.createElement('script');
+   tag.async=true;
+   tag.src='https://www.googletagmanager.com/gtag/js?id='+id;
+   document.head.appendChild(tag);
+ }
+ function disable(){
+   active=false;
+   window['ga-disable-'+id]=true;
+   if(!loaded)return;
+   gtag('consent','update',{analytics_storage:'denied'});
+   for(const cookie of document.cookie.split(';')){
+     const name=cookie.split('=')[0].trim();
+     if(name.startsWith('flibby'))document.cookie=name+'=; Max-Age=0; Path=/Flibby/';
+   }
+ }
+ function apply(choice){
+   panel.hidden=choice==='yes'||choice==='no';
+   if(choice==='yes')enable();else disable();
+ }
+ function choose(choice){
+   try{localStorage.setItem(key,choice)}catch{}
+   apply(choice);
+ }
+ settings.onclick=()=>{panel.hidden=false;document.getElementById('metricsNo').focus()};
+ document.getElementById('metricsYes').onclick=()=>choose('yes');
+ document.getElementById('metricsNo').onclick=()=>choose('no');
+ window.addEventListener('storage',e=>{if(e.key===key||e.key===null)apply(read())});
+ apply(read());
+ return btn=>{
+   if(active)gtag('event','apk_download_click',{send_to:id,button_location:btn.closest('#install')?'install':'hero'});
+ };
+})();
+</script>
 </div>
 <script>
 const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
@@ -353,6 +417,7 @@ function apkFor(release) {
 async function downloadAPK(e){
  const btn=e.currentTarget;
  if(btn.disabled)return;
+ try{trackApkClick(btn)}catch{}
  const message=btn.closest('section,main').querySelector('.downloadStatus');
  document.querySelectorAll('.downloadStatus').forEach(el=>el.replaceChildren());
  buttons.forEach(b=>{b.disabled=true;b.setAttribute('aria-busy','true')});
