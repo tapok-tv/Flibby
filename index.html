@@ -137,15 +137,15 @@ details[open]:not(.collapsing) summary:after{transform:rotate(45deg)}
 #screens .shots{scroll-padding-inline:0;overscroll-behavior-x:contain;touch-action:pan-x pan-y pinch-zoom}
 html:has(dialog[open]){overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
-@keyframes rise{from{opacity:0;transform:translateY(var(--rise-y,17px))}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes light{0%,100%{opacity:.08}50%{opacity:.55}}
 @keyframes zoom{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
 @keyframes veil{from{opacity:0}to{opacity:1}}
 .sky:before{animation:veil .9s ease-out}
-.hero>*.entered{animation:rise .75s cubic-bezier(.18,.7,.2,1) backwards}
+.hero>*{animation:rise .75s cubic-bezier(.18,.7,.2,1) backwards}
 .hero h1{animation-delay:.06s}.lead{animation-delay:.12s}.hero .actions{animation-delay:.18s}.hero .note{animation-delay:.24s}
 .label:before,.label:after{animation:light 3.6s ease-in-out infinite alternate;animation-delay:-1s}
-.entered.from-top{--rise-y:-17px}
+
 .entered{animation:rise .68s cubic-bezier(.2,.7,.2,1) backwards}
 .feature:nth-child(2).entered{animation-delay:.07s}.feature:nth-child(3).entered{animation-delay:.14s}
 
@@ -154,10 +154,7 @@ dialog[open]::backdrop{animation:veil .25s ease-out}
 dialog.closing,dialog.closing::backdrop{animation:veil .18s ease-in reverse forwards}
 .shots img{transition:transform .4s,border-color .3s}
 @media(hover:hover){.shots button:hover img{transform:translateY(-6px)}}
-@supports(animation-timeline:view()){
-@keyframes recede{to{opacity:.12;transform:translateY(28px)}}
-.hero{animation:recede linear both;animation-timeline:view();animation-range:exit 18% exit 94%}
-}
+
 }
 @media(prefers-reduced-motion:reduce){.btn,.circle,.menu,.shots button,.shots img,summary:after{transition:none!important}}
 </style></head>
@@ -299,21 +296,35 @@ document.querySelectorAll('#faq details').forEach(item=>{
    motion.onfinish=finish;
  });
 });
-if('IntersectionObserver' in window){
+if('IntersectionObserver' in window && !reduced.matches){
+ // Only reveal sections arriving from below. Returning from above stays static.
+ let lastY=Math.max(0,window.scrollY);
+ let down=false;
+ window.addEventListener('scroll',()=>{
+   const y=Math.max(0,window.scrollY);
+   if(y!==lastY) down=y>lastY;
+   lastY=y;
+ },{passive:true});
+ const ready=new WeakSet();
  const enter=new IntersectionObserver(entries=>{
    for(const {target,isIntersecting,boundingClientRect} of entries){
-     if(!isIntersecting || target.classList.contains('entered')) continue;
-     target.classList.toggle('from-top',boundingClientRect.top<0);
-     target.classList.add('entered');
+     if(!isIntersecting)continue;
+     if(ready.delete(target) && down && boundingClientRect.top>=0){
+       target.classList.add('entered');
+     }
    }
  });
- // Keep the reset boundary beyond the animation travel to avoid edge flicker.
+ // Re-arm well below the screen to ignore small reversals at the edge.
  const reset=new IntersectionObserver(entries=>{
-   for(const {target,isIntersecting} of entries){
-     if(!isIntersecting) target.classList.remove('entered','from-top');
+   for(const {target,isIntersecting,boundingClientRect} of entries){
+     if(isIntersecting)continue;
+     target.classList.remove('entered');
+     if(boundingClientRect.top>0)ready.add(target);
+     else ready.delete(target);
    }
- },{rootMargin:'24px 0px'});
- document.querySelectorAll('.hero>*,.feature,#screens,.install,#faq h2,#faq details,.feedback').forEach(el=>{
+ },{rootMargin:'0px 0px 64px 0px'});
+ document.querySelectorAll('.feature,#screens,.install,#faq h2,#faq details,.feedback').forEach(el=>{
+   if(el.getBoundingClientRect().top>=window.innerHeight)ready.add(el);
    enter.observe(el);
    reset.observe(el);
  });
