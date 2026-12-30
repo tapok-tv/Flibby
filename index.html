@@ -162,6 +162,13 @@ dialog.closing,dialog.closing::backdrop{animation:veil .18s ease-in reverse forw
 #metrics div{display:flex;gap:10px}
 #metrics .btn{flex:1;padding:10px 4px;font-size:15px}
 #metricsSettings{display:block;color:var(--soft);font-size:14px;margin:0 auto 24px;text-decoration:underline}
+
+.legal-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;margin:0 auto 15px;font-size:15px}
+.legal-links a,.drive-note a,#metrics a{color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.drive-note{max-width:870px;margin:0 auto 42px;border-left:3px solid var(--gold);padding:3px 0 3px 22px}
+.drive-note h2{font-size:clamp(24px,4vw,32px);margin:0 0 12px}
+.drive-note p{color:var(--soft);margin:0}
+#metrics p{margin:0 0 14px;font-size:14px;line-height:1.45;text-align:center}
 </style></head>
 <body id="top">
 <div class="sky"><header class="wrap">
@@ -197,19 +204,23 @@ dialog.closing,dialog.closing::backdrop{animation:veil .18s ease-in reverse forw
 </dialog>
 <section id="install" class="install"><div><h2>Как установить Flibby</h2><button class="btn primary" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></svg> Скачать APK</button><div class="downloadStatus" role="status" aria-live="polite"></div></div>
 <ol><li>Нажмите «Скачать APK». Сайт найдёт последнюю версию Flibby на GitHub.</li><li>Если браузер запросит подтверждение, разрешите скачивание и дождитесь его завершения.</li><li>Откройте файл на устройстве и нажмите «Установить».</li></ol></section>
+<div class="drive-note"><h2>Продолжайте читать на другом устройстве</h2>
+<p>По желанию подключите аккаунт Google в настройках Flibby. Приложение использует свою скрытую папку на Google Диске для синхронизации полки, избранного, истории поиска и просмотров, позиций чтения и настроек читалки. Сами файлы книг остаются на устройстве. <a href="https://tapok-tv.github.io/Flibby/privacy.html#drive">Как работает синхронизация</a></p></div>
 <section id="faq"><h2>Частые вопросы</h2>
 <details><summary>Как скачать книгу на телефон?</summary><p>Найдите книгу в каталоге, откройте её карточку и нажмите «Скачать». Выберите формат. После загрузки книга появится в разделе «Мои книги».</p></details>
 <details><summary>Какой формат выбрать?</summary><p>Для чтения в Flibby рекомендуем FB2. Он поддерживает оглавление, сноски и иллюстрации, если они есть в издании. Также можно читать EPUB, MOBI, PDF и TXT. В MOBI сноски могут быть недоступны.</p></details>
 <details><summary>Можно ли открыть свою книгу?</summary><p>Да. Перейдите в «Мои книги», нажмите «Открыть файл» и выберите книгу в памяти телефона. Для чтения интернет не нужен.</p></details>
 <details><summary>Почему долго открывается каталог?</summary><p>Скорость зависит от соединения и доступности Флибусты. В настройках Flibby откройте раздел «Диагностика» и нажмите «Проверить подключение».</p></details>
-<details><summary>Как перенести библиотеку на другой телефон?</summary><p>В настройках откройте «Перенос библиотеки» и нажмите «Выгрузить». Передайте сохранённый файл на новое устройство и выберите «Загрузить» в том же разделе. Перенесутся списки книг, избранное и прогресс чтения. Файлы книг нужно перенести отдельно или скачать заново.</p></details>
+<details><summary>Как перенести библиотеку на другой телефон?</summary><p>Завершите синхронизацию на старом телефоне. На новом подключите тот же аккаунт Google и запустите синхронизацию. Без аккаунта можно перенести списки книг, избранное и прогресс через «Настройки» → «Перенос библиотеки». Выгрузите данные, передайте файл на новое устройство и нажмите «Загрузить». В обоих случаях перенесите книги отдельно или скачайте то же издание в прежнем формате.</p></details>
 </section>
 <section class="feedback"><h2>Обратная связь</h2><p>Что можно улучшить в Flibby? Напишите на GitHub.</p>
 <div class="actions"><a class="btn" href="https://github.com/tapok-tv/Flibby/issues/new?template=01-bug.yml">Сообщить об ошибке</a><a class="btn" href="https://github.com/tapok-tv/Flibby/issues/new?template=02-idea.yml">Предложить улучшение</a></div></section>
 <footer class="row"><a href="https://github.com/tapok-tv">© tapok_tv</a><a href="https://github.com/tapok-tv/Flibby/releases">История версий</a><a href="#top">Наверх ↑</a></footer>
+<div class="legal-links"><a href="https://tapok-tv.github.io/Flibby/privacy.html">Политика конфиденциальности</a><a href="https://tapok-tv.github.io/Flibby/terms.html">Условия использования</a></div>
 <button type="button" id="metricsSettings" aria-controls="metrics">Настройки аналитики</button>
 <aside id="metrics" hidden aria-labelledby="metricsTitle">
-<strong id="metricsTitle">Мы собираем файлы cookie</strong>
+<strong id="metricsTitle">Разрешить аналитику сайта?</strong>
+<p>Google Analytics использует cookie, чтобы считать посещения и нажатия на «Скачать APK». Выбор можно изменить внизу страницы. <a href="https://tapok-tv.github.io/Flibby/privacy.html#site">Подробнее</a></p>
 <div><button type="button" class="btn" id="metricsNo">Отклонить</button><button type="button" class="btn" id="metricsYes">Разрешить</button></div>
 </aside>
 <script>
